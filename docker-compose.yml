@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+    environment:
+      - PORT=8080
+      - MONGO_URL=mongodb://mongo:27017
+      - DB_NAME=taskflow
+      - JWT_SECRET=HzFzoHb2ns0Xhhla25Lyx5ARy8FR+lUWlgYd1jP2sPY=
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
